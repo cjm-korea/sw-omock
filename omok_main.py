@@ -28,9 +28,13 @@ def main():
             print(board_text(board))
             print(f'{stone}이 이겼습니다!')
             break
-        if is_double_three(board, r, c):
+        if stone == BLACK and is_overline(board, r, c):
             board[r][c] = EMPTY  # 되돌리기
-            print('3-3 금지 자리입니다. 다른 곳에 두세요.')
+            print('흑은 장목(6목 이상)을 둘 수 없습니다.')
+            continue
+        if stone == BLACK and is_double_three(board, r, c):
+            board[r][c] = EMPTY  # 되돌리기
+            print('흑은 3-3 금지 자리입니다. 다른 곳에 두세요.')
             continue
         if is_full(board):
             print(board_text(board))

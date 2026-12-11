@@ -88,10 +88,14 @@ else:
                 if is_win(board, r, c):
                     st.session_state.result = stone
                     st.session_state.wins[stone] += 1
-                elif is_double_three(board, r, c):
-                    board[r][c] = EMPTY  # 3-3이면 되돌리기
+                elif stone == BLACK and is_overline(board, r, c):
+                    board[r][c] = EMPTY  # 흑 장목이면 되돌리기
                     history.pop()
-                    st.session_state.msg = '3-3 금지 자리입니다. 다른 곳에 두세요.'
+                    st.session_state.msg = '흑은 장목(6목 이상)을 둘 수 없습니다.'
+                elif stone == BLACK and is_double_three(board, r, c):
+                    board[r][c] = EMPTY  # 흑 3-3이면 되돌리기
+                    history.pop()
+                    st.session_state.msg = '흑은 3-3 금지 자리입니다. 다른 곳에 두세요.'
                 elif is_full(board):
                     st.session_state.result = '무승부'
                 else:
@@ -115,8 +119,8 @@ st.subheader(f'전적 : 흑 {wins[BLACK]}승, 백 {wins[WHITE]}승')
 st.markdown('''
 **게임 규칙**
 - 15×15 판에 흑과 백이 번갈아 한 개씩 돌을 놓는다.
-- 가로 · 세로 · 대각선으로 5개를 먼저 이으면 승리한다.
-- 흑 · 백 모두 **3-3 금지** : 한 번에 열린 3을 두 줄 만드는 자리에는 둘 수 없다.
+- **흑 승리**: 가로 · 세로 · 대각선으로 **정확히 5개**를 이으면 승리한다. (**3-3 · 장목(6목 이상) 금지**)
+- **백 승리**: 가로 · 세로 · 대각선으로 **5개 이상**을 이으면 승리한다. (**3-3 허용 · 6목 이상도 승리**)
 - 마지막에 둔 돌은 빨간 버튼으로 표시된다.
 - [무르기] : 마지막 한 수를 되돌리고 그 돌을 둔 사람이 다시 둔다.
 - [새 게임] : 전적은 그대로, 먼저 둘 돌을 다시 고른다.
