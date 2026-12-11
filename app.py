@@ -73,11 +73,16 @@ else:
     for r in range(SIZE):
         cols = st.columns(SIZE, gap='small')
         for c in range(SIZE):
+            label = MARK[board[r][c]]
+            ban = not done and is_forbidden(board, r, c, st.session_state.stone)
+            if ban:
+                label = '❌'
             btn_type = 'primary' if (r, c) == last else 'secondary'
             clicked = cols[c].button(
-                MARK[board[r][c]],
+                label,
                 key=f'{r}-{c}',
                 type=btn_type,
+                disabled=ban,
                 use_container_width=True,
             )
             if clicked and not done and board[r][c] == EMPTY:
@@ -119,7 +124,7 @@ st.subheader(f'전적 : 흑 {wins[BLACK]}승, 백 {wins[WHITE]}승')
 st.markdown('''
 **게임 규칙**
 - 15×15 판에 흑과 백이 번갈아 한 개씩 돌을 놓는다.
-- **흑 승리**: 가로 · 세로 · 대각선으로 **정확히 5개**를 이으면 승리한다. (**3-3 · 장목(6목 이상) 금지**)
+- **흑 승리**: 가로 · 세로 · 대각선으로 **정확히 5개**를 이으면 승리한다. (**3-3 · 장목(6목 이상) 금지** — 흑 차례에 금지 자리는 ❌로 표시되며 둘 수 없다.)
 - **백 승리**: 가로 · 세로 · 대각선으로 **5개 이상**을 이으면 승리한다. (**3-3 허용 · 6목 이상도 승리**)
 - 마지막에 둔 돌은 빨간 버튼으로 표시된다.
 - [무르기] : 마지막 한 수를 되돌리고 그 돌을 둔 사람이 다시 둔다.
