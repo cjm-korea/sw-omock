@@ -62,6 +62,20 @@ def is_overline(board, r, c):
     return False
 
 
+# [블록 12] (r, c)가 stone 차례의 금지 자리인가? (심화 A + B 통합)
+def is_forbidden(board, r, c, stone):
+    if stone == WHITE:                          # 백은 금지 수 없음
+        return False
+    if not can_place(board, r, c):
+        return False
+    board[r][c] = stone                         # ① 잠깐 놓아 보기
+    result = False
+    if not is_win(board, r, c):                 # 정확히 5목이면 금지 아님
+        result = is_double_three(board, r, c) or is_overline(board, r, c)
+    board[r][c] = EMPTY                         # ② 반드시 되돌리기 (빈 칸으로)
+    return result
+
+
 # [블록 6] (dr, dc) 줄이 열린 3인가? : 딱 3개가 이어지고 양 끝이 빈 칸
 def is_open_three(board, r, c, dr, dc):
     a = count_dir(board, r, c, dr, dc)      # 한쪽 방향
